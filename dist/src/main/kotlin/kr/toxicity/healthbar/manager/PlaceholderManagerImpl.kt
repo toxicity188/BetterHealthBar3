@@ -83,6 +83,15 @@ object PlaceholderManagerImpl : PlaceholderManager, BetterHealthBerManager {
                         ?.toString() ?: "?"
                 }
 
+                // Departed pets / summons: the owner's class level, stamped by DepartedPets / DepartedWeapons
+                if (mlevel == "?") {
+                    val petLevel = entity.persistentDataContainer
+                        .get(NamespacedKey("departedpets", "level"), PersistentDataType.INTEGER)
+                    if (petLevel != null) {
+                        return@addPlaceholder petLevel.toString()
+                    }
+                }
+
                 // Fallback: player XP level
                 if (entity is Player && mlevel == "?") {
                     return@addPlaceholder entity.level.toString()   // smart cast in Kotlin
