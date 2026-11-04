@@ -155,7 +155,11 @@ class BetterHealthBarImpl : BetterHealthBar() {
                 }
             }
         }
-        runWithHandleException("Unable to get latest version.") {
+        // Departed: config.yml `version-check: false` skips the Spigot lookup and the op join notice (same key as BetterHud).
+        val versionCheck = File(DATA_FOLDER, "config.yml").takeIf { it.exists() }?.let {
+            org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(it).getBoolean("version-check", true)
+        } ?: true
+        if (versionCheck) runWithHandleException("Unable to get latest version.") {
             HttpClient.newHttpClient().sendAsync(
                 HttpRequest.newBuilder()
                     .uri(URI.create("https://api.spigotmc.org/legacy/update.php?resource=116619/"))
