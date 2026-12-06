@@ -6,7 +6,6 @@ import io.netty.channel.ChannelHandlerContext
 import io.netty.channel.ChannelPromise
 import io.papermc.paper.adventure.PaperAdventure
 import io.papermc.paper.chunk.system.entity.EntityLookup
-import it.unimi.dsi.fastutil.ints.Int2ReferenceOpenHashMap
 import kr.toxicity.healthbar.api.BetterHealthBar
 import kr.toxicity.healthbar.api.nms.NMS
 import kr.toxicity.healthbar.api.nms.PacketBundler
@@ -81,13 +80,8 @@ class NMSImpl : NMS {
         isAccessible = true
     }
 
-    private val getEntityById: (LevelEntityGetter<net.minecraft.world.entity.Entity>, Int) -> net.minecraft.world.entity.Entity? = if (plugin.isPaper) EntityLookup::class.java.declaredFields.first {
-        Int2ReferenceOpenHashMap::class.java.isAssignableFrom(it.type)
-    }.let {
-        it.isAccessible = true
-        { e, i ->
-            (it[e] as Int2ReferenceOpenHashMap<*>)[i] as? net.minecraft.world.entity.Entity
-        }
+    private val getEntityById: (LevelEntityGetter<net.minecraft.world.entity.Entity>, Int) -> net.minecraft.world.entity.Entity? = if (plugin.isPaper) {
+        e, i -> (e as EntityLookup)[i]
     } else LevelEntityGetterAdapter::class.java.declaredFields.first {
         net.minecraft.world.level.entity.EntityLookup::class.java.isAssignableFrom(it.type)
     }.let {

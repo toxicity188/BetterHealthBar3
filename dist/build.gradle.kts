@@ -27,14 +27,14 @@ dependencies {
     shade(project(":nms:v26_R2")) { isTransitive = false }
     shade(project(":nms:v26_R3")) { isTransitive = false }
 
-    compileOnly("io.lumine:Mythic-Dist:5.13.0")
+    compileOnly("io.lumine:Mythic-Dist:5.14.0")
     compileOnly("io.github.arcaneplugins:levelledmobs-plugin:4.0.3.1")
     compileOnly("me.clip:placeholderapi:2.12.3")
     compileOnly("com.alessiodp.parties:parties-bukkit:3.2.16")
     compileOnly("io.github.toxicity188:BetterHud-bukkit-api:2.0.0")
     compileOnly("io.github.toxicity188:bettermodel-bukkit-api:3.0.0")
     compileOnly("net.citizensnpcs:citizens-main:2.0.44-SNAPSHOT")
-    compileOnly("com.github.SkriptLang:Skript:2.17.1")
+    compileOnly("com.github.SkriptLang:Skript:2.17.2")
 }
 
 val pluginVersion = version.toString()

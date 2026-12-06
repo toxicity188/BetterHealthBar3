@@ -1,9 +1,9 @@
 [versions]
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 paperweight = "2.0.0-beta.24"
-resourcefactory = "1.4.0"
+resourcefactory = "1.5.0"
 shadow = "9.6.1"
-dokka = "2.2.0"
+dokka = "2.3.0"
 
 adventure = "5.2.0"
 
@@ -19,7 +19,7 @@ build-dokka = { module = "org.jetbrains.dokka:dokka-gradle-plugin", version.ref 
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
 bstats-bukkit = "org.bstats:bstats-bukkit:3.2.1"
 
-semver4j = "org.semver4j:semver4j:6.0.0"
+semver4j = "org.semver4j:semver4j:6.1.0"
 expiringmap = "net.jodah:expiringmap:0.5.11"
 exp4j = "net.objecthunter:exp4j:0.4.8"
 

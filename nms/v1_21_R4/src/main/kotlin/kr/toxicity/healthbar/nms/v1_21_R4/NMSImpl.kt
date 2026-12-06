@@ -1,6 +1,5 @@
 package kr.toxicity.healthbar.nms.v1_21_R4
 
-import ca.spottedleaf.concurrentutil.map.ConcurrentLong2ReferenceChainedHashTable
 import ca.spottedleaf.moonrise.patches.chunk_system.level.entity.EntityLookup
 import com.mojang.math.Transformation
 import io.netty.channel.ChannelDuplexHandler
@@ -84,13 +83,8 @@ class NMSImpl : NMS {
         isAccessible = true
     }
 
-    private val getEntityById: (LevelEntityGetter<net.minecraft.world.entity.Entity>, Int) -> net.minecraft.world.entity.Entity? = if (plugin.isPaper) EntityLookup::class.java.declaredFields.first {
-        ConcurrentLong2ReferenceChainedHashTable::class.java.isAssignableFrom(it.type)
-    }.let {
-        it.isAccessible = true
-        { e, i ->
-            (it[e] as ConcurrentLong2ReferenceChainedHashTable<*>)[i.toLong()] as? net.minecraft.world.entity.Entity
-        }
+    private val getEntityById: (LevelEntityGetter<net.minecraft.world.entity.Entity>, Int) -> net.minecraft.world.entity.Entity? = if (plugin.isPaper) {
+        e, i -> (e as EntityLookup)[i]
     } else LevelEntityGetterAdapter::class.java.declaredFields.first {
         net.minecraft.world.level.entity.EntityLookup::class.java.isAssignableFrom(it.type)
     }.let {
